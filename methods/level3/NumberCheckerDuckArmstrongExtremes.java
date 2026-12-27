@@ -1,0 +1,10 @@
+import java.util.Scanner;
+public class NumberCheckerDuckArmstrongExtremes {
+    public static int countDigits(int number) { return String.valueOf(number).length(); }
+    public static int[] getDigits(int number) { String text = String.valueOf(number); int[] digits = new int[text.length()]; for (int i = 0; i < text.length(); i++) digits[i] = text.charAt(i) - '0'; return digits; }
+    public static boolean isDuckNumber(int[] digits) { for (int digit : digits) if (digit != 0) return true; return false; }
+    public static boolean isArmstrongNumber(int number, int[] digits) { int sum = 0; for (int digit : digits) sum += (int) Math.pow(digit, digits.length); return sum == number; }
+    public static int[] largestTwo(int[] digits) { int first = Integer.MIN_VALUE, second = Integer.MIN_VALUE; for (int digit : digits) { if (digit > first) { second = first; first = digit; } else if (digit > second && digit != first) second = digit; } return new int[]{first, second}; }
+    public static int[] smallestTwo(int[] digits) { int first = Integer.MAX_VALUE, second = Integer.MAX_VALUE; for (int digit : digits) { if (digit < first) { second = first; first = digit; } else if (digit < second && digit != first) second = digit; } return new int[]{first, second}; }
+    public static void main(String[] args) { Scanner input = new Scanner(System.in); System.out.print("Enter a non-negative integer: "); int number = input.nextInt(); if (number < 0) { System.out.println("Invalid input."); input.close(); return; } int[] digits = getDigits(number); int[] largest = largestTwo(digits), smallest = smallestTwo(digits); System.out.println("Digit count = " + countDigits(number)); System.out.println("Duck number = " + isDuckNumber(digits)); System.out.println("Armstrong number = " + isArmstrongNumber(number, digits)); System.out.println("Largest and second largest = " + largest[0] + ", " + largest[1]); System.out.println("Smallest and second smallest = " + smallest[0] + ", " + smallest[1]); input.close(); }
+}
